@@ -1,50 +1,29 @@
 {
- "checked_at": "2026-11-26T07:23:17.331839+00:00",
+ "checked_at": "2026-12-03T08:37:58.235705+00:00",
  "errors": 1,
  "items": [
   {
-   "name": "Dove Douche | Deeply Nourishing",
-   "url": "https://www.delhaize.be/nl/shop/Hygiene-en-verzorging/Lichaamsverzorging/Douche/Douchegel-vrouwen/Douche-Deeply-Nourishing/p/S2024010500741550000",
-   "image": "https://static.delhaize.be/medias/sys_master/products/h65/hcc/13785109364766.jpg?imwidth=300",
+   "name": "Delhaize Eetsinaasappels",
+   "url": "https://www.delhaize.be/nl/shop/Verse-groenten-en-fruit/Vers-fruit/Citrusvruchten/Klassieke-appelsienen/Eetsinaasappels/p/F2023020900116140000",
+   "image": "https://static.delhaize.be/medias/sys_master/products/h9b/h23/13734089687070.jpg?imwidth=300",
    "offers": [
-    "2+2 gratis"
+    "4producten = gratis levering Van 2/12/2026 tot en met 9/12/2026",
+    "4producten = gratis levering"
    ],
    "valid_until": "",
-   "needs_card": true,
-   "price": "4.99"
+   "needs_card": false,
+   "price": "3.49"
   },
   {
-   "name": "Dove Douche | Silk glow",
-   "url": "https://www.delhaize.be/nl/shop/Hygiene-en-verzorging/Lichaamsverzorging/Douche/Douchegel-vrouwen/Douche-Silk-glow/p/S2024010800741760000",
-   "image": "https://static.delhaize.be/medias/sys_master/products/h37/h0a/13785124143134.jpg?imwidth=300",
+   "name": "Delhaize Prinsessenbonen",
+   "url": "https://www.delhaize.be/nl/shop/Verse-groenten-en-fruit/Verse-groenten/Bonen-en-andere-peulvruchten/Prinsessenbonen/p/F1986053100310700000",
+   "image": "https://static.delhaize.be/medias/sys_master/products/hbf/hed/13904120250398.jpg?imwidth=300",
    "offers": [
-    "2+2 gratis"
-   ],
-   "valid_until": "",
-   "needs_card": true,
-   "price": "4.79"
-  },
-  {
-   "name": "La Molisana Mezze | Rigatoni 32",
-   "url": "https://www.delhaize.be/nl/shop/Zoute-kruidenierswaren/Pasta-rijst-en-andere-zetmeelproducten/Pasta/Witte-pasta/Mezze-Rigatoni-32/p/S2025041500847930000",
-   "image": "https://static.delhaize.be/medias/sys_master/products/h8d/ha6/13970068701214.jpg?imwidth=300",
-   "offers": [
-    "1+1 gratis"
+    "2de tegen -50%"
    ],
    "valid_until": "",
    "needs_card": true,
    "price": "2.39"
-  },
-  {
-   "name": "Nutella Roomijs | Chocolade",
-   "url": "https://www.delhaize.be/nl/shop/Diepvries/Roomijs-en-Desserts/Roomijs/Potten/Roomijs-Chocolade/p/S2023122200738590000",
-   "image": "https://static.delhaize.be/medias/sys_master/products/hd7/he6/13664455950366.jpg?imwidth=300",
-   "offers": [
-    "1+1 gratis"
-   ],
-   "valid_until": "",
-   "needs_card": true,
-   "price": ""
   }
  ]
 }
