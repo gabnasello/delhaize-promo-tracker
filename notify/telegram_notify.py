@@ -229,7 +229,8 @@ def main():
                     time.sleep(delay)
                 photo_count += 1
                 continue
-            except TgError:
+            except TgError as e:
+                print(f"Photo unavailable for {i.get('name', 'product')}: {e}")
                 text_fallback_count += 1
         message(text)
     if len(items) > len(shown):
