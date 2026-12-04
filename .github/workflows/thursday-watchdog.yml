@@ -1,0 +1,82 @@
+name: Thursday check watchdog
+
+on:
+  schedule:
+    # Run after the weekly check has had time to finish (06:00 UTC Thursday).
+    - cron: "0 6 * * 4"
+  workflow_dispatch: {}
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  verify-thursday-run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check weekly run and Telegram notification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import datetime, json, os, sys, urllib.request, urllib.parse
+
+          repo = os.environ["REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          today = datetime.datetime.now(datetime.timezone.utc).date()
+
+          def api(path):
+              req = urllib.request.Request(
+                  "https://api.github.com/repos/" + repo + path,
+                  headers={"Authorization": "Bearer " + token,
+                           "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.load(r)
+
+          def alert(text):
+              bot = os.environ["TELEGRAM_BOT_TOKEN"]
+              chat = os.environ["TELEGRAM_CHAT_ID"]
+              if not bot or not chat:
+                  raise RuntimeError("Telegram secrets are not configured")
+              payload = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
+              req = urllib.request.Request(
+                  f"https://api.telegram.org/bot{bot}/sendMessage",
+                  data=payload)
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  result = json.load(r)
+              if not result.get("ok"):
+                  raise RuntimeError("Telegram rejected the watchdog alert")
+
+          weekly = api("/actions/workflows/weekly-promos.yml/runs?event=schedule&per_page=20")["workflow_runs"]
+          todays = [r for r in weekly
+                    if datetime.datetime.fromisoformat(r["created_at"].replace("Z","+00:00")).date() == today]
+          if not todays:
+              alert("⚠️ Delhaize Promo Tracker: the scheduled Thursday check did not start today. No offers were checked and no offer message was sent. Please check GitHub Actions: https://github.com/" + repo + "/actions")
+              sys.exit(0)
+
+          run = max(todays, key=lambda r: r["created_at"])
+          run_url = run["html_url"]
+          if run["status"] != "completed":
+              alert("⚠️ Delhaize Promo Tracker: the Thursday check is still running at the watchdog check. No final offer notification can be confirmed yet. Run: " + run_url)
+              sys.exit(0)
+          if run["conclusion"] != "success":
+              alert("❌ Delhaize Promo Tracker: the Thursday check finished with status '" + str(run["conclusion"]) + "'. No normal offers message should be expected. Run: " + run_url)
+              sys.exit(0)
+
+          # The offers check succeeded; verify that its Telegram workflow also completed.
+          notices = api("/actions/workflows/telegram-notify.yml/runs?event=workflow_run&per_page=30")["workflow_runs"]
+          after = [r for r in notices
+                   if r["created_at"] >= run["created_at"]]
+          if not after:
+              alert("⚠️ Delhaize Promo Tracker: the offers check succeeded, but the Telegram notification workflow did not start. Run: " + run_url)
+              sys.exit(0)
+          notice = max(after, key=lambda r: r["created_at"])
+          if notice["status"] != "completed" or notice["conclusion"] != "success":
+              alert("⚠️ Delhaize Promo Tracker: the offers check succeeded, but the Telegram notification workflow did not complete successfully. Check: " + notice["html_url"])
+              sys.exit(0)
+
+          print("Thursday offers check and Telegram notification workflows both completed successfully.")
+          PY
